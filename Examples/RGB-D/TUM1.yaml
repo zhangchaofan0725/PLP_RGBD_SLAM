@@ -1,0 +1,168 @@
+%YAML:1.0
+
+#--------------------------------------------------------------------------------------------
+# Camera Parameters. Adjust them!
+#--------------------------------------------------------------------------------------------
+File.version: "1.0"
+
+Camera.type: "PinHole"
+
+# Camera calibration and distortion parameters (OpenCV) 
+Camera1.fx: 517.306408
+Camera1.fy: 516.469215
+Camera1.cx: 318.643040
+Camera1.cy: 255.313989
+
+Camera1.k1: 0.262383
+Camera1.k2: -0.953104
+Camera1.p1: -0.005358
+Camera1.p2: 0.002628
+Camera1.k3: 1.163314
+
+Camera.width: 640
+Camera.height: 480
+
+# Camera frames per second 
+Camera.fps: 30
+
+# Color order of the images (0: BGR, 1: RGB. It is ignored if images are grayscale)
+Camera.RGB: 1
+
+# Close/Far threshold. Baseline times.
+Stereo.ThDepth: 40.0
+Stereo.b: 0.07732
+
+# Depth map values factor
+RGBD.DepthMapFactor: 5000.0 # 1.0 for ROS_bag
+
+#--------------------------------------------------------------------------------------------
+# Line Parameters
+#--------------------------------------------------------------------------------------------
+Line.on: 0
+Line.nfeatures: 100
+Line.nLevels: 2
+Line.scaleFactor: 1.41421356
+Line.minLineLength: 0.025
+Line.minLineLengthPixels: 24.0
+Line.minLineLength3D: 0.01
+Line.maxEndpointDepthDiff: 0.30
+Line.depthSampleRadius: 1
+Line.LSD.on: 0
+
+#--------------------------------------------------------------------------------------------
+# Plane Parameters
+#--------------------------------------------------------------------------------------------
+Plane.on: 0
+Plane.extractor.on: 0
+Plane.extractor.sampleStep: 4
+Plane.extractor.maxPlanes: 5
+Plane.extractor.maxIterations: 120
+Plane.extractor.minInliers: 300
+Plane.extractor.minDepth: 0.10
+Plane.extractor.maxDepth: 6.0
+Plane.extractor.distanceThreshold: 0.03
+Plane.extractor.supportPoints.max: 80
+Plane.extractor.verbose: 1
+Plane.mapping.on: 0
+Plane.mapping.reuse.on: 0
+Plane.mapping.supportFusion.on: 0
+Plane.mapping.culling.on: 0
+Plane.mapping.skipKeyFrameCullingOnNewPlane.on: 0
+Plane.mapping.lifecycleDiagnostic.on: 0
+Plane.mapping.culling.maxAngleDeg: 10.0
+Plane.mapping.culling.maxDistance: 0.08
+Plane.mapping.culling.maxScore: 1.25
+Plane.mapping.culling.minFoundRatio: 0.25
+Plane.mapping.culling.minObservations: 2
+Plane.mapping.culling.minKFAge: 2
+Plane.mapping.culling.matureKFAge: 3
+Plane.init.minPointFeatures: 50
+Plane.init.minPlanes: 5
+Plane.init.planarSlamGate.on: 0
+Plane.match.supportPoints.on: 0
+Plane.match.supportPoints.maxDistance: 0.05
+Plane.match.supportPoints.minMapPoints: 10
+Plane.match.supportPoints.maxMapPoints: 200
+Plane.tracking.on: 0
+Plane.tracking.matchWeight: 3.0
+Plane.tracking.maxAngleDeg: 10.0
+Plane.tracking.maxDistance: 0.08
+Plane.tracking.maxScore: 1.25
+Plane.tracking.globalAssocFallback.on: 0
+Plane.tracking.newPlaneKFTrigger.on: 0
+Plane.tracking.refreshMatched.on: 0
+Plane.tracking.relocalizationAssoc.on: 0
+Plane.tracking.refreshReplacedRelations.on: 0
+Plane.tracking.kfGate.on: 0
+Plane.tracking.kfGate.maxFrameId: 0
+Plane.tracking.kfGate.minPointInliers: 0
+Plane.tracking.kfGate.minPointInlierRatio: 0.0
+Plane.pose.normalWeight: 0.25
+Plane.pose.distanceWeight: 0.05
+Plane.pose.robustChi2: 5.99
+Plane.pose.weightRampFrames: 0
+Plane.pose.initialWeightScale: 1.0
+Plane.ba.on: 0
+Plane.ba.minObservations: 1
+Plane.ba.qualityGate.on: 0
+Plane.ba.qualityGate.minFound: 5
+Plane.ba.qualityGate.minFoundRatio: 0.50
+Plane.ba.qualityGate.minFrameAge: 30
+Plane.ba.variable.on: 0
+Plane.ba.variable.robustChi2: 5.99
+Plane.ba.variable.maxDeltaNormalDeg: 15.0
+Plane.ba.variable.maxDeltaDistance: 0.25
+Plane.ba.observationRejection.on: 0
+Plane.ba.observationRejection.chi2: 5.99
+Plane.ba.chi2Diagnostic.on: 0
+Plane.ba.informationMode.on: 0
+Plane.ba.informationMode.normalSigmaDeg: 0.5
+Plane.ba.informationMode.distanceSigma: 0.02
+Plane.ba.residualMode.angularDistance.on: 0
+Plane.Manhattan.on: 0
+Plane.Manhattan.diagnostic.on: 0
+Plane.Manhattan.parallelCos: 0.9962
+Plane.Manhattan.verticalCos: 0.08716
+Plane.Manhattan.minPlaneObservations: 3
+Plane.Manhattan.pose.on: 0
+Plane.Manhattan.pose.weight: 0.25
+Plane.Manhattan.pose.robustChi2: 5.99
+Plane.Manhattan.pose.minRelations: 1
+Plane.Manhattan.localBA.on: 0
+Plane.Manhattan.localBA.weight: 0.25
+Plane.Manhattan.localBA.robustChi2: 5.99
+Plane.Manhattan.localBA.minRelations: 1
+
+#--------------------------------------------------------------------------------------------
+# ORB Parameters
+#--------------------------------------------------------------------------------------------
+
+# ORB Extractor: Number of features per image
+ORBextractor.nFeatures: 1000
+
+# ORB Extractor: Scale factor between levels in the scale pyramid 	
+ORBextractor.scaleFactor: 1.2
+
+# ORB Extractor: Number of levels in the scale pyramid	
+ORBextractor.nLevels: 8
+
+# ORB Extractor: Fast threshold
+# Image is divided in a grid. At each cell FAST are extracted imposing a minimum response.
+# Firstly we impose iniThFAST. If no corners are detected we impose a lower value minThFAST
+# You can lower these values if your images have low contrast			
+ORBextractor.iniThFAST: 20
+ORBextractor.minThFAST: 7
+
+#--------------------------------------------------------------------------------------------
+# Viewer Parameters
+#--------------------------------------------------------------------------------------------
+Viewer.KeyFrameSize: 0.05
+Viewer.KeyFrameLineWidth: 1.0
+Viewer.GraphLineWidth: 0.9
+Viewer.PointSize: 2.0
+Viewer.CameraSize: 0.08
+Viewer.CameraLineWidth: 3.0
+Viewer.ViewpointX: 0.0
+Viewer.ViewpointY: -0.7
+Viewer.ViewpointZ: -1.8
+Viewer.ViewpointF: 500.0
